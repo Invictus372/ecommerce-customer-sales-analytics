@@ -1,65 +1,157 @@
 # E-Commerce Sales & Profitability Analytics
 
-An interactive, portfolio-ready dashboard built with **Python, Streamlit, Pandas and Plotly**, supported by SQL analysis queries and a documented synthetic dataset.
+An interactive business intelligence dashboard built using **Python, Streamlit, Pandas and Plotly**, supported by SQL-based business analysis and a documented synthetic dataset.
 
-## What is included
-- `app.py` – complete interactive dashboard application
-- `ecommerce_sales.csv` – 6,000 synthetic order-line records (2023–2025)
-- `analysis_queries.sql` – MySQL 8+ business analysis queries
-- `data_dictionary.csv` – field definitions and data types
-- `requirements.txt` – Python dependencies
+The project explores sales performance, profitability, product trends, regional performance and sales-channel contribution using 6,000 synthetic order-line records covering 2023–2025.
 
-## Dashboard features
-- Interactive filters for date range, region, product category and sales channel
-- KPI cards: Net Sales, Total Profit, Profit Margin, Orders and Units Sold
-- Monthly sales and profit trend
-- Sales and profit by category
-- Regional sales performance
-- Order mix by sales channel
-- Top 10 products by net sales
-- Discount vs profitability analysis
-- Filtered transaction table and CSV download
+## Project Structure
 
-## Run locally (Windows)
-1. Install Python 3.10 or newer.
-2. Extract this project folder.
-3. Open PowerShell in this folder.
-4. Create and activate a virtual environment:
+```text
+ecommerce-customer-sales-analytics/
+│
+├── dashboard/
+│   ├── app.py
+│   ├── ecommerce_sales.csv
+│   └── requirements.txt
+│
+├── sql/
+│   └── analysis_queries.sql
+│
+├── docs/
+│   ├── data_dictionary.csv
+│   └── powerbi_dax_measures.txt
+│
+├── notebooks/
+│   └── Superstore_Exploratory_Analysis.ipynb
+│
+├── README.md
+└── .gitignore
+```
 
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+## Technologies Used
 
-5. Install dependencies:
+- Python
+- Pandas and NumPy
+- Streamlit
+- Plotly
+- MySQL 8+
+- SQL
+- Power BI and DAX
 
-   ```powershell
-   pip install -r requirements.txt
-   ```
+## Dashboard Features
 
-6. Launch the dashboard:
+- Interactive filters for date range, region, product category and sales channel.
+- KPI cards displaying Net Sales, Total Profit, Profit Margin, Orders and Units Sold.
+- Monthly sales and profit trends.
+- Category-wise sales and profitability analysis.
+- Regional sales performance comparison.
+- Sales-channel contribution analysis.
+- Top 10 products by net sales.
+- Discount versus profitability analysis.
+- Filtered transaction table with CSV download functionality.
 
-   ```powershell
-   streamlit run app.py
-   ```
+## Dataset
 
-7. Streamlit will open the dashboard in your browser, usually at `http://localhost:8501`.
+The dashboard uses a synthetic dataset containing:
 
-## SQL analysis
-Open `analysis_queries.sql` in MySQL Workbench. Create the database/table, import `ecommerce_sales.csv`, and run the included queries for monthly performance, category profitability, regional results, top products and sales-channel mix.
+- 6,000 order-line records.
+- Transaction dates from 2023 to 2025.
+- Customer and order identifiers.
+- Product categories and subcategories.
+- Regional and state information.
+- Quantity, pricing, discounts, sales and profit.
+- Sales-channel information.
 
-## Suggested business questions
-1. Which category contributes the most net sales and profit?
-2. Which region has the strongest profit margin?
-3. How does discount level relate to profit?
-4. Which sales channel contributes the most orders?
-5. Which products have high sales but relatively weak profitability?
+Refer to `docs/data_dictionary.csv` for field definitions and data types.
 
-## Important data and portfolio disclosure
-The dataset is **synthetic** and was generated for this portfolio project. Do not describe it as confidential company data or claim that the findings represent a real retailer. Before listing this as a completed project on a resume, run the app, inspect the charts, calculate and write 3–5 findings from the displayed results, and save dashboard screenshots.
+## Installation and Setup
 
-## Suggested resume entry (use after running and validating)
-**E-Commerce Sales & Profitability Analytics Dashboard | Python, SQL, Streamlit, Plotly**
-- Built an interactive BI dashboard with date, region, category and channel filters to monitor sales, profit, margin and order trends.
-- Analyzed category, regional, product and channel performance using 6,000 synthetic transaction records and SQL queries.
-- Added discount-profit analysis and downloadable filtered transaction data.
+### Prerequisites
+
+- Python 3.10 or newer.
+- Git.
+- PowerShell or another terminal.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Invictus372/ecommerce-customer-sales-analytics.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd ecommerce-customer-sales-analytics
+```
+
+### 3. Create a virtual environment
+
+```bash
+py -m venv .venv
+```
+
+### 4. Activate the environment
+
+For Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r dashboard/requirements.txt
+```
+
+### 6. Launch the dashboard
+
+```bash
+cd dashboard
+streamlit run app.py
+```
+
+The dashboard should open automatically in your browser, usually at:
+
+`http://localhost:8501`
+
+## SQL Analysis
+
+The SQL scripts are available in:
+
+`sql/analysis_queries.sql`
+
+To execute the analysis:
+
+1. Open MySQL Workbench.
+2. Execute the database and table creation statements.
+3. Import `dashboard/ecommerce_sales.csv` into the created table.
+4. Execute the SQL queries.
+
+The queries cover:
+
+- Monthly sales and profit performance.
+- Category-wise profitability.
+- Regional sales performance.
+- Top-performing products.
+- Sales-channel contribution.
+
+## Business Questions Explored
+
+1. Which product categories contribute the most to sales and profit?
+2. Which regions generate stronger profitability?
+3. How does discounting relate to profit margins?
+4. Which sales channels contribute the most orders?
+5. Which products generate high sales but relatively weak profitability?
+
+## Project Findings
+
+*To be completed after validating the dashboard results.*
+
+The final analysis will document key findings covering product profitability, regional performance, discount impact and sales-channel contribution.
+
+## Data Disclosure
+
+The dataset used in this project is synthetic and was generated for educational and portfolio purposes.
+
+The results are illustrative and should not be interpreted as findings from an actual retail business.
