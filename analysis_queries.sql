@@ -1,52 +1,51 @@
-USE superstore_db;
+-- MySQL 8+ : create database and table
+CREATE DATABASE IF NOT EXISTS portfolio_ecommerce;
+USE portfolio_ecommerce;
 
--- 1. Total Sales
-SELECT SUM(Sales) AS Total_Sales
-FROM superstore;
+CREATE TABLE ecommerce_sales (
+  OrderID VARCHAR(20) PRIMARY KEY,
+  OrderDate DATE,
+  CustomerID VARCHAR(20),
+  Region VARCHAR(30),
+  State VARCHAR(50),
+  Category VARCHAR(40),
+  SubCategory VARCHAR(50),
+  Product VARCHAR(80),
+  Quantity INT,
+  UnitPrice DECIMAL(12,2),
+  DiscountRate DECIMAL(5,2),
+  GrossSales DECIMAL(12,2),
+  DiscountAmount DECIMAL(12,2),
+  Cost DECIMAL(12,2),
+  Profit DECIMAL(12,2),
+  SalesChannel VARCHAR(20)
+);
 
--- 2. Total Profit by Category
-SELECT
-    Category,
-    SUM(Profit) AS Total_Profit
-FROM superstore
-GROUP BY Category;
+-- After importing ecommerce_sales.csv with MySQL Workbench's Table Data Import Wizard:
+-- 1. Monthly sales and profit
+SELECT DATE_FORMAT(OrderDate, '%Y-%m') AS month,
+       ROUND(SUM(GrossSales - DiscountAmount),2) AS net_sales,
+       ROUND(SUM(Profit),2) AS profit
+FROM ecommerce_sales GROUP BY month ORDER BY month;
 
--- 3. Sales by Region
-SELECT
-    Region,
-    SUM(Sales) AS Total_Sales
-FROM superstore
-GROUP BY Region
-ORDER BY Total_Sales DESC;
+-- 2. Category performance
+SELECT Category, ROUND(SUM(GrossSales - DiscountAmount),2) AS net_sales,
+       ROUND(SUM(Profit),2) AS profit,
+       ROUND(SUM(Profit)/NULLIF(SUM(GrossSales-DiscountAmount),0)*100,2) AS margin_pct
+FROM ecommerce_sales GROUP BY Category ORDER BY net_sales DESC;
 
--- 4. Top 10 Products by Sales
-SELECT
-    `Product Name`,
-    SUM(Sales) AS Total_Sales
-FROM superstore
-GROUP BY `Product Name`
-ORDER BY Total_Sales DESC
-LIMIT 10;
+-- 3. Regional performance
+SELECT Region, State, ROUND(SUM(GrossSales-DiscountAmount),2) AS net_sales,
+       ROUND(SUM(Profit),2) AS profit
+FROM ecommerce_sales GROUP BY Region, State ORDER BY net_sales DESC;
 
--- 5. Loss-Making Transactions
-SELECT *
-FROM superstore
-WHERE Profit < 0;
+-- 4. Top products
+SELECT Product, SUM(Quantity) AS units,
+       ROUND(SUM(GrossSales-DiscountAmount),2) AS net_sales,
+       ROUND(SUM(Profit),2) AS profit
+FROM ecommerce_sales GROUP BY Product ORDER BY net_sales DESC LIMIT 10;
 
--- 6. Top 5 Customers by Sales
-SELECT
-    `Customer Name`,
-    SUM(Sales) AS Total_Sales
-FROM superstore
-GROUP BY `Customer Name`
-ORDER BY Total_Sales DESC
-LIMIT 5;
-
--- 7. Products with Overall Loss
-SELECT
-    `Product Name`,
-    SUM(Profit) AS Total_Profit
-FROM superstore
-GROUP BY `Product Name`
-HAVING SUM(Profit) < 0
-ORDER BY Total_Profit ASC;
+-- 5. Channel mix
+SELECT SalesChannel, COUNT(DISTINCT OrderID) AS orders,
+       ROUND(SUM(GrossSales-DiscountAmount),2) AS net_sales
+FROM ecommerce_sales GROUP BY SalesChannel;

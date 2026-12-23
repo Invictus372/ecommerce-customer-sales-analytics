@@ -1,0 +1,14 @@
+Field,Definition,Data Type
+OrderID,Unique order-line identifier,Text
+OrderDate,Date the order was placed,Date
+CustomerID,Synthetic customer identifier,Text
+Region / State,Geographic sales attributes,Text
+Category / SubCategory / Product,Product hierarchy,Text
+Quantity,Units sold,Whole number
+UnitPrice,Price per unit before discount,Decimal
+DiscountRate,Discount percentage as decimal,Decimal
+GrossSales,"Quantity multiplied by unit price, before discount",Decimal
+DiscountAmount,GrossSales multiplied by DiscountRate,Decimal
+Cost,Estimated product cost for the order line,Decimal
+Profit,GrossSales less discount and cost,Decimal
+SalesChannel,Order source,Text

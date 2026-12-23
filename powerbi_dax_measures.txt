@@ -1,0 +1,22 @@
+-- Create these measures in Power BI after loading ecommerce_sales.csv
+Total Gross Sales = SUM(ecommerce_sales[GrossSales])
+Total Discount = SUM(ecommerce_sales[DiscountAmount])
+Net Sales = [Total Gross Sales] - [Total Discount]
+Total Cost = SUM(ecommerce_sales[Cost])
+Total Profit = SUM(ecommerce_sales[Profit])
+Profit Margin % = DIVIDE([Total Profit], [Net Sales], 0)
+Total Orders = DISTINCTCOUNT(ecommerce_sales[OrderID])
+Units Sold = SUM(ecommerce_sales[Quantity])
+Average Order Value = DIVIDE([Net Sales], [Total Orders], 0)
+Sales LY = CALCULATE([Net Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+Sales YoY % = DIVIDE([Net Sales] - [Sales LY], [Sales LY], 0)
+
+-- Calendar table (Modeling > New table)
+Calendar =
+ADDCOLUMNS(
+    CALENDAR(MIN(ecommerce_sales[OrderDate]), MAX(ecommerce_sales[OrderDate])),
+    "Year", YEAR([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Month Number", MONTH([Date]),
+    "Year-Month", FORMAT([Date], "YYYY-MM")
+)
