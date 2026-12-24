@@ -165,9 +165,15 @@ The queries cover:
 
 ## Project Findings
 
-*To be completed after validating the dashboard results.*
+Analysis of the 6,000 synthetic order-line records revealed the following insights:
 
-The final analysis will document key findings covering product profitability, regional performance, discount impact and sales-channel contribution.
+- **Technology led in revenue:** Generated approximately 3.99 million in net sales, with a profit margin of 25.65%.
+- **Office Supplies had the highest profitability:** Recorded a profit margin of 47.27%, despite generating lower overall sales.
+- **Furniture showed moderate profitability:** Generated approximately 2.05 million in net sales with a profit margin of 31.88%.
+- **Revenue and profitability differed across categories:** Technology generated the highest sales, while Office Supplies achieved the highest profit margin.
+- **Discount impact:** Discount-versus-profit analysis was included to examine the relationship between discount levels and profitability.
+
+These findings illustrate how revenue contribution and profit margins can provide different perspectives on business performance.
 
 ## Data Disclosure
 
