@@ -24,6 +24,11 @@ ecommerce-customer-sales-analytics/
 ├── notebooks/
 │   └── Superstore_Exploratory_Analysis.ipynb
 │
+├── screenshots/
+│   ├── dashboard_preview.png
+│   ├── dashboard_analysis.png
+│   └── dashboard_details.png
+│
 ├── README.md
 └── .gitignore
 ```
@@ -49,6 +54,20 @@ ecommerce-customer-sales-analytics/
 - Top 10 products by net sales.
 - Discount versus profitability analysis.
 - Filtered transaction table with CSV download functionality.
+
+## Dashboard Preview
+
+### 1. Dashboard Overview
+
+![Dashboard Overview](screenshots/dashboard_preview.png)
+
+### 2. Regional and Product Analysis
+
+![Regional and Product Analysis](screenshots/dashboard_analysis.png)
+
+### 3. Discount and Transaction Analysis
+
+![Discount and Transaction Analysis](screenshots/dashboard_details.png)
 
 ## Dataset
 
